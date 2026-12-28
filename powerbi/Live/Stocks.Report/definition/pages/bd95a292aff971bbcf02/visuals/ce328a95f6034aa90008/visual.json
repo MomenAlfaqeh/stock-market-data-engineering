@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ce328a95f6034aa90008",
+  "position": {
+    "x": 24,
+    "y": 360,
+    "z": 8000,
+    "width": 1232,
+    "height": 335,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "symbol"
+                }
+              },
+              "queryRef": "Daily.symbol",
+              "nativeQueryRef": "symbol"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "quote_day"
+                }
+              },
+              "queryRef": "Daily.quote_day",
+              "nativeQueryRef": "quote_day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "first_price"
+                }
+              },
+              "queryRef": "Daily.first_price",
+              "nativeQueryRef": "first_price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "Observed high"
+                }
+              },
+              "queryRef": "Daily.Observed high",
+              "nativeQueryRef": "Observed high"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "Observed low"
+                }
+              },
+              "queryRef": "Daily.Observed low",
+              "nativeQueryRef": "Observed low"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "Observed close"
+                }
+              },
+              "queryRef": "Daily.Observed close",
+              "nativeQueryRef": "Observed close"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "Samples in period"
+                }
+              },
+              "queryRef": "Daily.Samples in period",
+              "nativeQueryRef": "Samples in period"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'أسعار اللقطات المتاحة خلال اليوم'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

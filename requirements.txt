@@ -1,0 +1,5 @@
+confluent-kafka==2.16.2
+keyring==25.7.0; sys_platform == "win32"
+holidays==0.111
+tzdata==2026.6
+-r orchestration/analytics.txt

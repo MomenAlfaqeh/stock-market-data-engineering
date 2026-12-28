@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ce328a95f6034aa90005",
+  "position": {
+    "x": 24,
+    "y": 482,
+    "z": 5000,
+    "width": 1232,
+    "height": 212,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "symbol"
+                }
+              },
+              "queryRef": "Latest.symbol",
+              "nativeQueryRef": "symbol"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "quoted_at"
+                }
+              },
+              "queryRef": "Latest.quoted_at",
+              "nativeQueryRef": "quoted_at"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "Last price"
+                }
+              },
+              "queryRef": "Latest.Last price",
+              "nativeQueryRef": "Last price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "previous_price"
+                }
+              },
+              "queryRef": "Latest.previous_price",
+              "nativeQueryRef": "previous_price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "Change"
+                }
+              },
+              "queryRef": "Latest.Change",
+              "nativeQueryRef": "Change"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "samples"
+                }
+              },
+              "queryRef": "Latest.samples",
+              "nativeQueryRef": "samples"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "Published UTC"
+                }
+              },
+              "queryRef": "Latest.Published UTC",
+              "nativeQueryRef": "Published UTC"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'مقارنة بآخر لقطة سابقة لكل سهم'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

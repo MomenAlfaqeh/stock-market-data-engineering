@@ -1,0 +1,11 @@
+name: stocks
+version: '1.0.0'
+config-version: 2
+profile: stock_lab
+model-paths: [models]
+test-paths: [tests]
+models:
+  stocks:
+    +materialized: view
+    gold:
+      +materialized: table

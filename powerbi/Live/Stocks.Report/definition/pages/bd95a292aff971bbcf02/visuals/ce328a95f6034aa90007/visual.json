@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ce328a95f6034aa90007",
+  "position": {
+    "x": 300,
+    "y": 18,
+    "z": 7000,
+    "height": 320,
+    "width": 956,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "quote_day"
+                }
+              },
+              "queryRef": "Daily.quote_day",
+              "nativeQueryRef": "quote_day",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Latest"
+                    }
+                  },
+                  "Property": "symbol"
+                }
+              },
+              "queryRef": "Latest.symbol",
+              "nativeQueryRef": "symbol"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "Observed close"
+                }
+              },
+              "queryRef": "Daily.Observed close",
+              "nativeQueryRef": "Observed close"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'آخر سعر مرصود في كل يوم بتوقيت UTC'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

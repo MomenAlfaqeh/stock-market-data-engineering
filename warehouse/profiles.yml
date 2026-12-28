@@ -1,0 +1,24 @@
+stock_lab:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('LAB_DB_PATH', '../runtime/stocks.duckdb') }}"
+      schema: analytics
+      threads: 1
+      settings:
+        threads: 1
+        memory_limit: 256MB
+        TimeZone: UTC
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'offline') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'offline') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'STOCK_LAB_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'STOCK_LAB_WH') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'offline.p8') }}"
+      database: STOCK_LAB
+      schema: ANALYTICS
+      threads: 1
+      session_parameters:
+        TIMEZONE: UTC

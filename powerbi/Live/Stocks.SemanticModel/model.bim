@@ -1,0 +1,253 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Latest\",\"Daily\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultMode": "directQuery",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "3de17b2c-4ffa-4106-af50-dd63067e24c9",
+        "fromColumn": "symbol",
+        "fromTable": "Daily",
+        "toColumn": "symbol",
+        "toTable": "Latest"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Latest",
+        "columns": [
+          {
+            "name": "symbol",
+            "dataType": "string",
+            "lineageTag": "3fd210c6-0ee1-4b2c-a322-1fbb5567baf2",
+            "sourceColumn": "symbol",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quoted_at",
+            "dataType": "string",
+            "lineageTag": "864661b5-87c6-4dc0-9b0c-8658b7c3eee8",
+            "sourceColumn": "quoted_at",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "formatString": "$#,0.00##",
+            "lineageTag": "0c89c408-4cb5-43a1-88d6-1b35802aa6de",
+            "sourceColumn": "price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "previous_price",
+            "dataType": "double",
+            "formatString": "$#,0.00##",
+            "lineageTag": "6e7d5239-a4c4-4c12-8c1e-d31954d8e6a1",
+            "sourceColumn": "previous_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "change_pct",
+            "dataType": "double",
+            "formatString": "0.00",
+            "lineageTag": "df6295e6-74c8-49b5-8940-19e28c27f6f4",
+            "sourceColumn": "change_pct",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "samples",
+            "dataType": "int64",
+            "lineageTag": "1940952d-874c-4f18-a29b-eaa995dfff3e",
+            "sourceColumn": "samples",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "published_utc",
+            "dataType": "string",
+            "lineageTag": "81c385a5-6576-478d-bbf6-6b91e0b9d105",
+            "sourceColumn": "published_utc",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "dff8c013-ab2e-441c-838c-bbc9d4b88e09",
+        "measures": [
+          {
+            "name": "Last price",
+            "expression": "MAX(Latest[price])",
+            "formatString": "$#,0.00##",
+            "lineageTag": "12cc7338-2cda-4d6f-a0a5-da7720fdf5fc"
+          },
+          {
+            "name": "Symbols",
+            "expression": "DISTINCTCOUNT(Latest[symbol])",
+            "formatString": "0",
+            "lineageTag": "36d86f8d-3f49-44b0-836b-75a846685946"
+          },
+          {
+            "name": "Observations",
+            "expression": "SUM(Latest[samples])",
+            "formatString": "#,0",
+            "lineageTag": "18df1c2a-31f7-4165-b338-f2fd53b168ad"
+          },
+          {
+            "name": "Change",
+            "expression": "DIVIDE(SELECTEDVALUE(Latest[change_pct]),100)",
+            "formatString": "0.00%",
+            "lineageTag": "0c7f373a-3ce0-48c7-bd74-e77e86948963"
+          },
+          {
+            "name": "Published UTC",
+            "expression": "MAX(Latest[published_utc])",
+            "lineageTag": "6107ca09-ce13-4dec-924f-45009ecdf3db"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Latest",
+            "mode": "directQuery",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"(localdb)\\StockLabBI\", \"StockLabGold\", [CreateNavigationProperties=false]),",
+                "    Gold = Source{[Schema=\"dbo\",Item=\"Latest\"]}[Data]",
+                "in",
+                "    Gold"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Daily",
+        "columns": [
+          {
+            "name": "symbol",
+            "dataType": "string",
+            "lineageTag": "ca5e4a96-0135-4a74-929b-7188e06b35e7",
+            "sourceColumn": "symbol",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quote_day",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "isNullable": false,
+            "lineageTag": "6b132c45-77ea-4f74-ad36-5fa29667542c",
+            "sourceColumn": "quote_day",
+            "sourceProviderType": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "samples",
+            "dataType": "int64",
+            "lineageTag": "374d5784-165e-449d-9984-bcb4eed55d89",
+            "sourceColumn": "samples",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_price",
+            "dataType": "double",
+            "formatString": "$#,0.00##",
+            "lineageTag": "16ab891e-b3dc-43fc-b4e6-c58d935a593e",
+            "sourceColumn": "first_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "high_price",
+            "dataType": "double",
+            "formatString": "$#,0.00##",
+            "lineageTag": "01644c75-ea19-4e44-bc88-1a618bc696e7",
+            "sourceColumn": "high_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "low_price",
+            "dataType": "double",
+            "formatString": "$#,0.00##",
+            "lineageTag": "abf18113-8090-4dfc-a0dd-0458181ec430",
+            "sourceColumn": "low_price",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "last_price",
+            "dataType": "double",
+            "formatString": "$#,0.00##",
+            "lineageTag": "0383464d-537d-44ed-808d-8dc1b1e6bf43",
+            "sourceColumn": "last_price",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "0669a181-8ddd-4c70-893e-c2c59271ed40",
+        "measures": [
+          {
+            "name": "Observed close",
+            "expression": "MAX(Daily[last_price])",
+            "formatString": "$#,0.00##",
+            "lineageTag": "6a413370-7b88-4764-9483-62c488e66000"
+          },
+          {
+            "name": "Observed low",
+            "expression": "MIN(Daily[low_price])",
+            "formatString": "$#,0.00##",
+            "lineageTag": "da7f9741-d42e-4e3d-9393-e16c5c7a8d15"
+          },
+          {
+            "name": "Observed high",
+            "expression": "MAX(Daily[high_price])",
+            "formatString": "$#,0.00##",
+            "lineageTag": "9d91d6d2-650c-48e8-b7d9-6101e4161610"
+          },
+          {
+            "name": "Samples in period",
+            "expression": "SUM(Daily[samples])",
+            "formatString": "#,0",
+            "lineageTag": "badb8698-4d35-4353-be09-d63d7bad0823"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Daily",
+            "mode": "directQuery",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"(localdb)\\StockLabBI\", \"StockLabGold\", [CreateNavigationProperties=false]),",
+                "    Gold = Source{[Schema=\"dbo\",Item=\"Daily\"]}[Data]",
+                "in",
+                "    Gold"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

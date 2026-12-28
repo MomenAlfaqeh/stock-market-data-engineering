@@ -1,0 +1,42 @@
+services:
+  airflow:
+    image: stock-lab-airflow:3.1.7
+    build:
+      context: ./orchestration
+    mem_limit: 1400m
+    cpus: 1.5
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__PARALLELISM: "1"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW__LOGGING__LOGGING_LEVEL: WARNING
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      MINIO_SECRET_FILE: /run/secrets/minio_password
+      LAB_MINIO_ENDPOINT: minio:9000
+      LAB_KAFKA_BROKER: kafka:19092
+      LAB_TARGET: local
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    secrets: [minio_password]
+    volumes:
+      - ./orchestration/dags:/opt/airflow/dags:ro
+      - ./pipeline:/lab/pipeline:ro
+      - ./capture.py:/lab/capture.py:ro
+      - ./fetch_quote.py:/lab/fetch_quote.py:ro
+      - ./quote.py:/lab/quote.py:ro
+      - ./producer.py:/lab/producer.py:ro
+      - ./consumer.py:/lab/consumer.py:ro
+      - ./sink.py:/lab/sink.py:ro
+      - ./warehouse:/lab/warehouse:ro
+      - ./runtime:/lab/runtime
+    entrypoint: ["/bin/bash","-ec"]
+    command:
+      - |
+        if [ "$$LAB_MODE" = hourly ] || [ "$$LAB_MODE" = check ]; then
+          (umask 077; head -n 1 > /dev/shm/stock-key)
+          test -s /dev/shm/stock-key
+          trap 'rm -f /dev/shm/stock-key' EXIT
+        fi
+        airflow db migrate
+        airflow dags test stock_batch

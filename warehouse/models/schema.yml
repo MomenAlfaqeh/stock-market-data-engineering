@@ -1,0 +1,30 @@
+version: 2
+sources:
+  - name: landing
+    schema: raw
+    tables:
+      - name: stock_quotes
+        columns:
+          - name: event_id
+            data_tests: [not_null, unique]
+models:
+  - name: bronze_quotes
+    columns:
+      - name: symbol
+        data_tests: [not_null]
+      - name: quoted_at
+        data_tests: [not_null]
+  - name: silver_quotes
+    columns:
+      - name: price
+        data_tests: [not_null]
+      - name: event_id
+        data_tests: [unique]
+  - name: gold_latest
+    columns:
+      - name: symbol
+        data_tests: [not_null, unique]
+  - name: gold_daily
+    columns:
+      - name: quote_day
+        data_tests: [not_null]

@@ -1,0 +1,203 @@
+{
+  "name": "Stocks",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "StockFolder",
+        "kind": "m",
+        "expression": "\"C:/dev/stock-market/runtime\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Latest",
+        "columns": [
+          {
+            "name": "symbol",
+            "dataType": "string",
+            "sourceColumn": "symbol",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quoted_at",
+            "dataType": "string",
+            "sourceColumn": "quoted_at",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "previous_price",
+            "dataType": "double",
+            "sourceColumn": "previous_price",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "change_pct",
+            "dataType": "double",
+            "sourceColumn": "change_pct",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "samples",
+            "dataType": "int64",
+            "sourceColumn": "samples",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Latest",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(StockFolder & \"/gold_latest.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Clean = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"symbol\", type text}, {\"quoted_at\", type text}, {\"price\", type number}, {\"previous_price\", type number}, {\"change_pct\", type number}, {\"samples\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Last price",
+            "expression": "MAX(Latest[price])",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "Symbols",
+            "expression": "DISTINCTCOUNT(Latest[symbol])",
+            "formatString": "0"
+          },
+          {
+            "name": "Observations",
+            "expression": "SUM(Latest[samples])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Change",
+            "expression": "DIVIDE(SELECTEDVALUE(Latest[change_pct]),100)",
+            "formatString": "0.00%"
+          }
+        ]
+      },
+      {
+        "name": "Daily",
+        "columns": [
+          {
+            "name": "symbol",
+            "dataType": "string",
+            "sourceColumn": "symbol",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quote_day",
+            "dataType": "dateTime",
+            "sourceColumn": "quote_day",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "samples",
+            "dataType": "int64",
+            "sourceColumn": "samples",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_price",
+            "dataType": "double",
+            "sourceColumn": "first_price",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "high_price",
+            "dataType": "double",
+            "sourceColumn": "high_price",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "low_price",
+            "dataType": "double",
+            "sourceColumn": "low_price",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "last_price",
+            "dataType": "double",
+            "sourceColumn": "last_price",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Daily",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(StockFolder & \"/gold_daily.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Clean = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"symbol\", type text}, {\"quote_day\", type date}, {\"samples\", Int64.Type}, {\"first_price\", type number}, {\"high_price\", type number}, {\"low_price\", type number}, {\"last_price\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Observed close",
+            "expression": "MAX(Daily[last_price])",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "Observed low",
+            "expression": "MIN(Daily[low_price])",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "Observed high",
+            "expression": "MAX(Daily[high_price])",
+            "formatString": "$#,0.00##"
+          },
+          {
+            "name": "Samples in period",
+            "expression": "SUM(Daily[samples])",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "3de17b2c-4ffa-4106-af50-dd63067e24c9",
+        "fromTable": "Daily",
+        "fromColumn": "symbol",
+        "toTable": "Latest",
+        "toColumn": "symbol"
+      }
+    ]
+  }
+}

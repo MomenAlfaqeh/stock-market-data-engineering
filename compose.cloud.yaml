@@ -1,0 +1,18 @@
+# Optional overlay. Requires an isolated Snowflake account, explicit credentials and a dedicated role.
+services:
+  airflow:
+    image: stock-lab-airflow-cloud:3.1.7
+    build:
+      args:
+        WITH_SNOWFLAKE: "1"
+    environment:
+      LAB_TARGET: snowflake
+      SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:?set the account identifier}
+      SNOWFLAKE_USER: ${SNOWFLAKE_USER:?set the username}
+      SNOWFLAKE_PRIVATE_KEY_PATH: /run/secrets/snowflake_key
+    secrets:
+      - minio_password
+      - snowflake_key
+secrets:
+  snowflake_key:
+    file: ${SNOWFLAKE_PRIVATE_KEY_PATH:?set a local key file path}

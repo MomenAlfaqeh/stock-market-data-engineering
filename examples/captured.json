@@ -1,0 +1,42 @@
+[
+  {
+    "symbol": "AAPL",
+    "price": 182.5,
+    "quote_time_utc": "2025-01-02T15:30:00+00:00"
+  },
+  {
+    "symbol": "MSFT",
+    "price": 410.5,
+    "quote_time_utc": "2025-01-02T15:30:00+00:00"
+  },
+  {
+    "symbol": "NVDA",
+    "price": 119.75,
+    "quote_time_utc": "2025-01-02T15:30:00+00:00"
+  },
+  {
+    "symbol": "TSLA",
+    "price": 249.5,
+    "quote_time_utc": "2025-01-02T15:30:00+00:00"
+  },
+  {
+    "symbol": "AAPL",
+    "price": 184.25,
+    "quote_time_utc": "2025-01-02T16:30:00+00:00"
+  },
+  {
+    "symbol": "MSFT",
+    "price": 409.75,
+    "quote_time_utc": "2025-01-02T16:30:00+00:00"
+  },
+  {
+    "symbol": "NVDA",
+    "price": 122.0,
+    "quote_time_utc": "2025-01-02T16:30:00+00:00"
+  },
+  {
+    "symbol": "TSLA",
+    "price": 251.0,
+    "quote_time_utc": "2025-01-02T16:30:00+00:00"
+  }
+]

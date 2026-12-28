@@ -1,0 +1,4 @@
+minio==7.2.20
+dbt-core==1.11.17
+dbt-duckdb==1.10.1
+duckdb==2.0.1
